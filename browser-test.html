@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JokiinAja - Premium Academic Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --light-bg: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --dim-bg: linear-gradient(135deg, #2d3748 0%, #4a5568 50%, #718096 100%);
+            --dark-bg: linear-gradient(135deg, #1a202c 0%, #2d3748 50%, #4a5568 100%);
+        }
+
+        * {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-bg);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            color: white;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dim-mode {
+            background: var(--dim-bg);
+            color: #e2e8f0;
+        }
+
+        body.dark-mode {
+            background: var(--dark-bg);
+            color: #f7fafc;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            backdrop-filter: blur(25px);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dim-mode .container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-title {
+            background: linear-gradient(45deg, #ffffff, #fbbf24);
+            background-size: 200% 200%;
+            animation: textGlow 3s ease-in-out infinite alternate;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        @keyframes textGlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .floating-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .floating-card:nth-child(1) { animation-delay: -1s, -1s; }
+        .floating-card:nth-child(2) { animation-delay: -3s, -2s; }
+        .floating-card:nth-child(3) { animation-delay: -5s, -3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.1); }
+            100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.2); }
+        }
+
+        .pulse-glow {
+            animation: glowPulse 2s ease-in-out infinite alternate;
+        }
+
+        .typing {
+            border-right: 2px solid #fbbf24;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: #fbbf24; }
+            51%, 100% { border-color: transparent; }
+        }
+
+        .service-icon {
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center;
+        }
+
+        .service-icon:hover {
+            transform: scale(1.3) rotate(15deg) translateY(-5px);
+            filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.6));
+        }
+
+        .stats-counter {
+            font-weight: 900;
+            font-size: 3rem;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b, #d97706);
+            background-size: 200% 200%;
+            animation: counterGlow 2s ease-in-out infinite alternate;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+            transform: scale(1);
+            animation: counterPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes counterGlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        @keyframes counterPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: particleFloat 12s linear infinite, particleGlow 3s ease-in-out infinite alternate;
+            backdrop-filter: blur(1px);
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) rotate(36deg) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(10vh) rotate(324deg) scale(1);
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes particleGlow {
+            0% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.3); }
+            100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.2s; }
+        .stagger-2 { animation-delay: 0.4s; }
+        .stagger-3 { animation-delay: 0.6s; }
+        .stagger-4 { animation-delay: 0.8s; }
+
+        .theme-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .theme-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .theme-button:hover::before {
+            left: 100%;
+        }
+
+        .theme-button.active {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+        }
+
+        .bounce-in {
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotate(-180deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05) rotate(-90deg);
+            }
+            70% {
+                transform: scale(0.9) rotate(-45deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateX(-100px);
+        }
+
+        @keyframes slideInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-in-right {
+            animation: slideInRight 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateX(100px);
+        }
+
+        @keyframes slideInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .scale-in {
+            animation: scaleIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        @keyframes scaleIn {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .rotate-in {
+            animation: rotateIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+            transform: rotate(-180deg) scale(0);
+        }
+
+        @keyframes rotateIn {
+            0% {
+                opacity: 0;
+                transform: rotate(-180deg) scale(0);
+            }
+            100% {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+        }
+
+        .heartbeat {
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Animated Background Particles -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="particle" style="left: 5%; width: 6px; height: 6px; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 15%; width: 8px; height: 8px; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 25%; width: 4px; height: 4px; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 35%; width: 10px; height: 10px; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 45%; width: 5px; height: 5px; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 55%; width: 7px; height: 7px; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 65%; width: 3px; height: 3px; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 75%; width: 9px; height: 9px; animation-delay: 7s;"></div>
+        <div class="particle" style="left: 85%; width: 4px; height: 4px; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 95%; width: 6px; height: 6px; animation-delay: 9s;"></div>
+    </div>
+
+    <!-- Theme Toggle Buttons -->
+    <div class="fixed top-6 right-6 z-50 flex space-x-2">
+        <button id="light-theme" class="theme-button active w-12 h-12 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-white/30 transition-all duration-500" title="Mode Terang">
+            <i class="fas fa-sun text-lg"></i>
+        </button>
+        <button id="dim-theme" class="theme-button w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/80 hover:bg-white/20 transition-all duration-500" title="Mode Redup">
+            <i class="fas fa-adjust text-lg"></i>
+        </button>
+        <button id="dark-theme" class="theme-button w-12 h-12 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-white/60 hover:bg-white/15 transition-all duration-500" title="Mode Gelap">
+            <i class="fas fa-moon text-lg"></i>
+        </button>
+    </div>
+
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="container max-w-7xl mx-auto rounded-3xl p-8 md:p-12 pulse-glow">
+            <!-- Header -->
+            <div class="text-center mb-16 fade-in-up">
+                <div class="inline-flex items-center justify-center w-24 h-24 bg-white/20 rounded-full mb-8 pulse-glow heartbeat">
+                    <i class="fas fa-rocket text-4xl text-white animate-bounce"></i>
+                </div>
+                <h1 class="hero-title text-6xl md:text-8xl font-black mb-6 leading-tight">
+                    JokiinAja
+                </h1>
+                <p class="text-2xl md:text-3xl text-white/90 font-light mb-2">
+                    by <span class="font-bold text-yellow-300 animate-pulse">Aqfi</span>
+                </p>
+                <div class="mt-6 h-2 w-48 bg-gradient-to-r from-transparent via-yellow-300 to-transparent mx-auto rounded-full animate-pulse"></div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Left Side - Services -->
+                <div class="space-y-10 slide-in-left">
+                    <div class="fade-in-up stagger-1">
+                        <h2 class="text-4xl font-bold mb-8 text-white flex items-center">
+                            <i class="fas fa-star text-yellow-300 mr-3 animate-spin"></i>
+                            Layanan Premium
+                        </h2>
+                        <div class="grid grid-cols-1 gap-6">
+                            <div class="floating-card bg-white/15 backdrop-blur-sm p-6 rounded-2xl border border-white/25 hover:bg-white/25 transition-all duration-500 group">
+                                <div class="flex items-center space-x-5">
+                                    <div class="service-icon text-4xl group-hover:animate-bounce">�</div>
+                                    <div class="flex-1">
+                                        <h3 class="text-xl font-bold text-white mb-1">Laporan & Makalah</h3>
+                                        <p class="text-white/80 text-sm">Makalah, Paper, Laporan Praktikum, Skripsi. Hasil rapi sesuai format kampus</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-yellow-300 font-black text-2xl animate-pulse">Rp 7K</div>
+                                        <div class="text-white/60 text-xs">per halaman</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="floating-card bg-white/15 backdrop-blur-sm p-6 rounded-2xl border border-white/25 hover:bg-white/25 transition-all duration-500 group">
+                                <div class="flex items-center space-x-5">
+                                    <div class="service-icon text-4xl group-hover:animate-bounce">📊</div>
+                                    <div class="flex-1">
+                                        <h3 class="text-xl font-bold text-white mb-1">PowerPoint Premium</h3>
+                                        <p class="text-white/80 text-sm">Desain Modern, Animasi Profesional, Template Eksklusif</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-yellow-300 font-black text-2xl animate-pulse">Rp 15K</div>
+                                        <div class="text-white/60 text-xs">per slide</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="floating-card bg-white/15 backdrop-blur-sm p-6 rounded-2xl border border-white/25 hover:bg-white/25 transition-all duration-500 group">
+                                <div class="flex items-center space-x-5">
+                                    <div class="service-icon text-4xl group-hover:animate-bounce">✍️</div>
+                                    <div class="flex-1">
+                                        <h3 class="text-xl font-bold text-white mb-1">Ringkasan & Resume</h3>
+                                        <p class="text-white/80 text-sm">Resume Materi Kuliah, Ringkasan Buku, Jurnal</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-yellow-300 font-black text-2xl animate-pulse">Rp 15K</div>
+                                        <div class="text-white/60 text-xs">per halaman</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="floating-card bg-white/15 backdrop-blur-sm p-6 rounded-2xl border border-white/25 hover:bg-white/25 transition-all duration-500 group">
+                                <div class="flex items-center space-x-5">
+                                    <div class="service-icon text-4xl group-hover:animate-bounce">📖</div>
+                                    <div class="flex-1">
+                                        <h3 class="text-xl font-bold text-white mb-1">Jurnal & Artikel Ilmiah</h3>
+                                        <p class="text-white/80 text-sm">Penulisan Jurnal Nasional/Internasional, Artikel Ilmiah</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-yellow-300 font-black text-2xl animate-pulse">Rp 25K</div>
+                                        <div class="text-white/60 text-xs">per halaman</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="floating-card bg-white/15 backdrop-blur-sm p-6 rounded-2xl border border-white/25 hover:bg-white/25 transition-all duration-500 group">
+                                <div class="flex items-center space-x-5">
+                                    <div class="service-icon text-4xl group-hover:animate-bounce">💻</div>
+                                    <div class="flex-1">
+                                        <h3 class="text-xl font-bold text-white mb-1">Programming & Coding</h3>
+                                        <p class="text-white/80 text-sm">Project Python, Java, Web, Mobile App, Database</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-yellow-300 font-black text-2xl animate-pulse">Rp 350K</div>
+                                        <div class="text-white/60 text-xs">per project</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="floating-card bg-white/15 backdrop-blur-sm p-6 rounded-2xl border border-white/25 hover:bg-white/25 transition-all duration-500 group">
+                                <div class="flex items-center space-x-5">
+                                    <div class="service-icon text-4xl group-hover:animate-bounce">📈</div>
+                                    <div class="flex-1">
+                                        <h3 class="text-xl font-bold text-white mb-1">Analisis Data & Statistik</h3>
+                                        <p class="text-white/80 text-sm">SPSS, Excel, R, Python. Analisis lengkap dengan visualisasi</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-yellow-300 font-black text-2xl animate-pulse">Rp 150K</div>
+                                        <div class="text-white/60 text-xs">per project</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="fade-in-up stagger-2 bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20 scale-in">
+                        <div class="grid grid-cols-3 gap-6 text-center">
+                            <div class="group">
+                                <div class="stats-counter mb-2 group-hover:animate-bounce">500+</div>
+                                <div class="text-white/70 text-sm font-medium">Projects Done</div>
+                                <div class="w-full h-1 bg-yellow-300 rounded-full mt-2 animate-pulse"></div>
+                            </div>
+                            <div class="group">
+                                <div class="stats-counter mb-2 group-hover:animate-bounce">98%</div>
+                                <div class="text-white/70 text-sm font-medium">Satisfaction</div>
+                                <div class="w-full h-1 bg-green-300 rounded-full mt-2 animate-pulse"></div>
+                            </div>
+                            <div class="group">
+                                <div class="stats-counter mb-2 group-hover:animate-bounce">24/7</div>
+                                <div class="text-white/70 text-sm font-medium">Support</div>
+                                <div class="w-full h-1 bg-blue-300 rounded-full mt-2 animate-pulse"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - CTA -->
+                <div class="text-center space-y-10 slide-in-right">
+                    <div class="bg-white/10 backdrop-blur-sm p-10 rounded-3xl border border-white/20 rotate-in">
+                        <h3 class="text-3xl font-bold mb-6 text-white flex items-center justify-center">
+                            <i class="fas fa-bolt text-yellow-300 mr-3 animate-pulse"></i>
+                            Siap Memulai?
+                        </h3>
+                        <p class="text-white/90 mb-8 text-lg leading-relaxed">
+                            Dapatkan jasa joki tugas dengan kualitas terbaik dan harga terjangkau.
+                            <span class="text-yellow-300 font-semibold">Deadline guaranteed!</span>
+                        </p>
+
+                        <div class="space-y-6">
+                            <a href="debug.html"
+                               class="inline-flex items-center justify-center w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-500 transform hover:scale-105 hover:shadow-2xl group border-2 border-white/20 hover:border-white/40">
+                                <i class="fas fa-globe mr-4 text-2xl group-hover:animate-spin"></i>
+                                <span>Masuk ke Website Lengkap</span>
+                                <i class="fas fa-arrow-right ml-4 group-hover:translate-x-2 transition-transform"></i>
+                            </a>
+
+                            <a href="http://wa.me/6282125283598?text=Halo%20saya%20mau%20joki%20tugas"
+                               target="_blank"
+                               class="inline-flex items-center justify-center w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-500 transform hover:scale-105 hover:shadow-2xl group">
+                                <i class="fab fa-whatsapp mr-4 text-2xl group-hover:animate-bounce"></i>
+                                <span>Pesan Sekarang via WhatsApp</span>
+                                <i class="fas fa-arrow-right ml-4 group-hover:translate-x-2 transition-transform"></i>
+                            </a>
+
+                            <a href="debug.html"
+                               class="inline-flex items-center justify-center w-full bg-white/20 hover:bg-white/30 text-white px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-500 border border-white/30 hover:border-white/50 group backdrop-blur-sm">
+                                <i class="fas fa-globe mr-4 text-xl group-hover:animate-spin"></i>
+                                <span>Lihat Website Lengkap</span>
+                                <i class="fas fa-external-link-alt ml-4 group-hover:scale-110 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="grid grid-cols-2 gap-6 bounce-in">
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 text-center hover:bg-white/20 transition-all duration-500 group">
+                            <i class="fas fa-clock text-3xl text-yellow-300 mb-3 group-hover:animate-spin"></i>
+                            <div class="text-white font-bold text-lg mb-1">Tepat Waktu</div>
+                            <div class="text-white/70 text-sm">Deadline selalu terpenuhi dengan kualitas premium</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 text-center hover:bg-white/20 transition-all duration-500 group">
+                            <i class="fas fa-shield-alt text-3xl text-green-300 mb-3 group-hover:animate-pulse"></i>
+                            <div class="text-white font-bold text-lg mb-1">Terpercaya</div>
+                            <div class="text-white/70 text-sm">Kualitas premium guaranteed dengan satisfaction 98%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="mt-20 fade-in-up stagger-3">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black text-white mb-4">
+                        Prestasi Kami
+                    </h2>
+                    <p class="text-xl text-white/80">
+                        Dipercaya oleh ribuan mahasiswa di seluruh Indonesia
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl border border-white/20 text-center hover:bg-white/20 transition-all duration-500 group">
+                        <div class="text-5xl md:text-6xl font-black text-yellow-300 mb-4 group-hover:scale-110 transition-transform">
+                            750
+                        </div>
+                        <div class="text-white font-bold text-xl mb-2">Tugas Selesai</div>
+                        <div class="text-white/70 text-sm">Tugas berhasil diselesaikan dengan sempurna</div>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl border border-white/20 text-center hover:bg-white/20 transition-all duration-500 group">
+                        <div class="text-5xl md:text-6xl font-black text-green-300 mb-4 group-hover:scale-110 transition-transform">
+                            98.5%
+                        </div>
+                        <div class="text-white font-bold text-xl mb-2">Kepuasan Klien</div>
+                        <div class="text-white/70 text-sm">Tingkat kepuasan klien yang sangat tinggi</div>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl border border-white/20 text-center hover:bg-white/20 transition-all duration-500 group">
+                        <div class="text-5xl md:text-6xl font-black text-blue-300 mb-4 group-hover:scale-110 transition-transform">
+                            24/7
+                        </div>
+                        <div class="text-white font-bold text-xl mb-2">Support Online</div>
+                        <div class="text-white/70 text-sm">Layanan support tersedia 24 jam sehari</div>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl border border-white/20 text-center hover:bg-white/20 transition-all duration-500 group">
+                        <div class="text-5xl md:text-6xl font-black text-purple-300 mb-4 group-hover:scale-110 transition-transform">
+                            4.9
+                        </div>
+                        <div class="text-white font-bold text-xl mb-2">Rating Average</div>
+                        <div class="text-white/70 text-sm">Rating rata-rata dari semua klien</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kenapa Pilih Kami Section -->
+            <div class="mt-20 fade-in-up stagger-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black text-white mb-4">
+                        Kenapa Pilih Kami?
+                    </h2>
+                    <p class="text-xl text-white/80">
+                        Alasan mengapa ribuan mahasiswa mempercayai layanan kami
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl border border-white/20 hover:bg-white/20 transition-all duration-500 group">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-clock text-2xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Tepat Waktu</h3>
+                        </div>
+                        <p class="text-white/80 leading-relaxed">
+                            Kami berkomitmen untuk menyelesaikan setiap tugas sesuai dengan deadline yang telah disepakati. Tidak ada toleransi untuk keterlambatan.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl border border-white/20 hover:bg-white/20 transition-all duration-500 group">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-blue-500 rounded-2xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-shield-alt text-2xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Kualitas Premium</h3>
+                        </div>
+                        <p class="text-white/80 leading-relaxed">
+                            Setiap tugas dikerjakan oleh tim profesional dengan pengalaman bertahun-tahun. Hasil sesuai standar akademik tertinggi.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl border border-white/20 hover:bg-white/20 transition-all duration-500 group">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-handshake text-2xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Harga Terjangkau</h3>
+                        </div>
+                        <p class="text-white/80 leading-relaxed">
+                            Kami menawarkan harga yang kompetitif tanpa mengurangi kualitas. Budget-friendly untuk mahasiswa dengan kualitas enterprise.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl border border-white/20 hover:bg-white/20 transition-all duration-500 group">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-2xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-headset text-2xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Support 24/7</h3>
+                        </div>
+                        <p class="text-white/80 leading-relaxed">
+                            Tim support kami siap membantu Anda kapan saja. Konsultasi gratis dan respon cepat untuk setiap pertanyaan Anda.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl border border-white/20 hover:bg-white/20 transition-all duration-500 group">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-red-400 to-pink-500 rounded-2xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-lock text-2xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Privasi Terjamin</h3>
+                        </div>
+                        <p class="text-white/80 leading-relaxed">
+                            Data dan informasi pribadi Anda aman bersama kami. Kami menjaga kerahasiaan dengan standar keamanan tertinggi.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl border border-white/20 hover:bg-white/20 transition-all duration-500 group">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-2xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-star text-2xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Garansi Kepuasan</h3>
+                        </div>
+                        <p class="text-white/80 leading-relaxed">
+                            Jika hasil tidak sesuai ekspektasi, kami siap revisi hingga Anda puas. Kepuasan klien adalah prioritas utama kami.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-16 pt-12 border-t border-white/20 fade-in-up stagger-4">
+                <div class="flex justify-center space-x-8 mb-6">
+                    <a href="http://wa.me/6282125283598" target="_blank" class="text-white/70 hover:text-white transition-all duration-300 hover:scale-110">
+                        <i class="fab fa-whatsapp text-3xl hover:animate-bounce"></i>
+                    </a>
+                    <a href="https://www.instagram.com/jokiinaja_byaqfiy?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="text-white/70 hover:text-white transition-all duration-300 hover:scale-110">
+                        <i class="fab fa-instagram text-3xl hover:animate-bounce"></i>
+                    </a>
+                    <a href="mailto:admin@jokiinaja.com" class="text-white/70 hover:text-white transition-all duration-300 hover:scale-110">
+                        <i class="fas fa-envelope text-3xl hover:animate-bounce"></i>
+                    </a>
+                </div>
+                <p class="text-white/60 text-lg font-light">
+                    © 2024 <span class="text-yellow-300 font-semibold">JokiinAja by Aqfi</span>.
+                    Platform terpercaya untuk jasa akademik premium dengan teknologi terkini.
+                </p>
+                <div class="mt-4 flex justify-center space-x-2">
+                    <div class="w-2 h-2 bg-yellow-300 rounded-full animate-ping"></div>
+                    <div class="w-2 h-2 bg-green-300 rounded-full animate-ping" style="animation-delay: 0.2s"></div>
+                    <div class="w-2 h-2 bg-blue-300 rounded-full animate-ping" style="animation-delay: 0.4s"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme switching with smooth transitions
+        const lightThemeBtn = document.getElementById('light-theme');
+        const dimThemeBtn = document.getElementById('dim-theme');
+        const darkThemeBtn = document.getElementById('dark-theme');
+        const body = document.body;
+
+        function setActiveThemeButton(activeBtn) {
+            [lightThemeBtn, dimThemeBtn, darkThemeBtn].forEach(btn => {
+                btn.classList.remove('active');
+            });
+            activeBtn.classList.add('active');
+        }
+
+        function switchTheme(theme) {
+            // Add transition class for smooth animation
+            body.style.transition = 'all 1.5s cubic-bezier(0.4, 0, 0.2, 1)';
+
+            // Remove all theme classes
+            body.classList.remove('dim-mode', 'dark-mode');
+
+            // Add new theme class with delay for smooth transition
+            setTimeout(() => {
+                if (theme === 'dim') {
+                    body.classList.add('dim-mode');
+                } else if (theme === 'dark') {
+                    body.classList.add('dark-mode');
+                }
+                // Light theme is default, no class needed
+            }, 100);
+
+            // Update particles based on theme
+            updateParticlesForTheme(theme);
+        }
+
+        function updateParticlesForTheme(theme) {
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach(particle => {
+                if (theme === 'dim') {
+                    particle.style.background = 'rgba(255, 255, 255, 0.1)';
+                } else if (theme === 'dark') {
+                    particle.style.background = 'rgba(255, 255, 255, 0.05)';
+                } else {
+                    particle.style.background = 'rgba(255, 255, 255, 0.15)';
+                }
+            });
+        }
+
+        lightThemeBtn.addEventListener('click', () => {
+            setActiveThemeButton(lightThemeBtn);
+            switchTheme('light');
+        });
+
+        dimThemeBtn.addEventListener('click', () => {
+            setActiveThemeButton(dimThemeBtn);
+            switchTheme('dim');
+        });
+
+        darkThemeBtn.addEventListener('click', () => {
+            setActiveThemeButton(darkThemeBtn);
+            switchTheme('dark');
+        });
+
+        // Enhanced particle system
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+
+            // Random properties
+            const size = Math.random() * 8 + 3;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = (Math.random() * 8 + 8) + 's';
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 15000);
+        }
+
+        // Create particles continuously
+        setInterval(createParticle, 1500);
+
+        // Add typing effect to title
+        const title = document.querySelector('.hero-title');
+        if (title) {
+            setTimeout(() => {
+                title.classList.add('typing');
+                setTimeout(() => {
+                    title.classList.remove('typing');
+                }, 4000);
+            }, 1000);
+        }
+
+        // Enhanced click effects
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('a, button')) {
+                const button = e.target.closest('a, button');
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.4)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                ripple.style.left = (e.offsetX - 20) + 'px';
+                ripple.style.top = (e.offsetY - 20) + 'px';
+                ripple.style.width = '40px';
+                ripple.style.height = '40px';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.zIndex = '1000';
+
+                button.style.position = 'relative';
+                button.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 800);
+            }
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(8);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes bounceIn {
+                0% {
+                    opacity: 0;
+                    transform: scale(0.3) rotate(-180deg);
+                }
+                50% {
+                    opacity: 1;
+                    transform: scale(1.05) rotate(-90deg);
+                }
+                70% {
+                    transform: scale(0.9) rotate(-45deg);
+                }
+                100% {
+                    opacity: 1;
+                    transform: scale(1) rotate(0deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add stagger animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Initially pause animations
+        document.querySelectorAll('.fade-in-up, .slide-in-left, .slide-in-right, .scale-in, .rotate-in, .bounce-in').forEach(el => {
+            el.style.animationPlayState = 'paused';
+        });
+
+        // Start observing
+        setTimeout(() => {
+            document.querySelectorAll('.fade-in-up, .slide-in-left, .slide-in-right, .scale-in, .rotate-in, .bounce-in').forEach(el => {
+                observer.observe(el);
+            });
+        }, 500);
+    </script>
+</body>
+</html>

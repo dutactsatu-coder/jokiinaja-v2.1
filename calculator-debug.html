@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Harga - Debug</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .result-animation {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-2xl">
+        <h1 class="text-3xl font-bold text-center mb-8 text-primary">Kalkulator Harga - Debug Mode</h1>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Input Data</h2>
+
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">Pilih Layanan</label>
+                <select id="service-select" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    <option value="1">📑 Laporan & Makalah (Rp 7K/halaman)</option>
+                    <option value="2">📊 PowerPoint Premium (Rp 15K/slide)</option>
+                    <option value="3">✍️ Ringkasan & Resume (Rp 15K/halaman)</option>
+                    <option value="4">📖 Jurnal & Artikel Ilmiah (Rp 25K/halaman)</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-2" id="quantity-label">Jumlah Halaman</label>
+                <input type="number" id="quantity" min="1" value="1" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            </div>
+
+            <div class="mb-4">
+                <label class="flex items-center cursor-pointer">
+                    <input type="checkbox" id="express" class="mr-3 w-4 h-4 text-primary focus:ring-primary border-gray-300 rounded">
+                    <span class="text-sm font-medium">Butuh Cepat? (+Rp <span id="express-price">35K</span>)</span>
+                </label>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">Kode Diskon (Opsional)</label>
+                <input type="text" id="discount-code" placeholder="Contoh: JOKI10, FAST20" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                <p class="text-xs text-gray-500 mt-1">Kode tersedia: JOKI10 (10% off), FAST20 (20% off)</p>
+            </div>
+
+            <button id="calculate-btn" class="w-full px-6 py-3 bg-primary text-white rounded-lg font-semibold hover:bg-primary/80 transition-all duration-200 transform hover:scale-105 active:scale-95">
+                🚀 Hitung Harga
+            </button>
+        </div>
+
+        <div id="result" class="bg-white rounded-xl shadow-lg p-6 hidden result-animation">
+            <h2 class="text-xl font-semibold mb-4 text-green-600">📋 Rincian Harga Lengkap</h2>
+
+            <div id="price-breakdown" class="space-y-3 mb-6">
+                <!-- Breakdown will be inserted here -->
+            </div>
+
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center text-2xl font-bold text-primary mb-4">
+                    <span>💰 Total Pembayaran:</span>
+                    <span id="total-price">Rp 0</span>
+                </div>
+
+                <button id="order-btn" class="w-full px-6 py-3 bg-secondary text-white rounded-lg font-semibold hover:bg-secondary/80 transition-all duration-200 transform hover:scale-105 active:scale-95 mb-3">
+                    📱 Pesan via WhatsApp
+                </button>
+
+                <button id="reset-btn" class="w-full px-6 py-3 bg-gray-500 text-white rounded-lg font-semibold hover:bg-gray-600 transition-all duration-200">
+                    🔄 Hitung Ulang
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mt-6">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm text-blue-700">
+                        <strong>Debug Info:</strong> File ini untuk testing kalkulator secara standalone.
+                        Buka Console (F12) untuk melihat log perhitungan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Service data
+        const services = [
+            { id: 1, name: 'Laporan & Makalah', price: 7000, expressPrice: 35000, unit: 'halaman' },
+            { id: 2, name: 'PowerPoint Premium', price: 15000, expressPrice: 35000, unit: 'slide' },
+            { id: 3, name: 'Ringkasan & Resume', price: 15000, expressPrice: 50000, unit: 'halaman' },
+            { id: 4, name: 'Jurnal & Artikel Ilmiah', price: 25000, expressPrice: 50000, unit: 'halaman' }
+        ];
+
+        const discounts = {
+            'JOKI10': 0.1,  // 10% discount
+            'FAST20': 0.2   // 20% discount
+        };
+
+        // DOM elements
+        const serviceSelect = document.getElementById('service-select');
+        const quantityInput = document.getElementById('quantity');
+        const expressCheckbox = document.getElementById('express');
+        const discountInput = document.getElementById('discount-code');
+        const calculateBtn = document.getElementById('calculate-btn');
+        const resultDiv = document.getElementById('result');
+        const breakdownDiv = document.getElementById('price-breakdown');
+        const totalPriceSpan = document.getElementById('total-price');
+        const orderBtn = document.getElementById('order-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const quantityLabel = document.getElementById('quantity-label');
+        const expressPriceSpan = document.getElementById('express-price');
+
+        // Update labels when service changes
+        serviceSelect.addEventListener('change', function() {
+            const service = services.find(s => s.id == this.value);
+            quantityLabel.textContent = `Jumlah ${service.unit.charAt(0).toUpperCase() + service.unit.slice(1)}`;
+            expressPriceSpan.textContent = service.expressPrice.toLocaleString();
+            console.log('Service changed:', service);
+        });
+
+        // Calculate price
+        calculateBtn.addEventListener('click', function() {
+            const serviceId = parseInt(serviceSelect.value);
+            const service = services.find(s => s.id === serviceId);
+            const quantity = parseInt(quantityInput.value) || 1;
+            const isExpress = expressCheckbox.checked;
+            const discountCode = discountInput.value.toUpperCase().trim();
+
+            console.log('Calculating price for:', { serviceId, quantity, isExpress, discountCode });
+
+            // Calculations
+            const basePrice = quantity * service.price;
+            const expressFee = isExpress ? service.expressPrice : 0;
+            const subtotal = basePrice + expressFee;
+            const discountRate = discounts[discountCode] || 0;
+            const discountAmount = subtotal * discountRate;
+            const total = subtotal - discountAmount;
+
+            console.log('Price breakdown:', {
+                basePrice,
+                expressFee,
+                subtotal,
+                discountRate,
+                discountAmount,
+                total
+            });
+
+            // Update UI
+            breakdownDiv.innerHTML = `
+                <div class="flex justify-between py-2 border-b border-gray-200">
+                    <span class="font-medium">${service.name}</span>
+                    <span class="text-gray-600">${quantity} ${service.unit} × Rp ${service.price.toLocaleString()}</span>
+                    <span class="font-semibold">Rp ${basePrice.toLocaleString()}</span>
+                </div>
+                ${isExpress ? `
+                <div class="flex justify-between py-2 border-b border-gray-200">
+                    <span class="font-medium text-orange-600">🚀 Opsi Cepat</span>
+                    <span class="text-gray-600">Biaya tambahan</span>
+                    <span class="font-semibold text-orange-600">Rp ${expressFee.toLocaleString()}</span>
+                </div>
+                ` : ''}
+                <div class="flex justify-between py-3 border-b-2 border-gray-300 text-lg">
+                    <span class="font-semibold">Subtotal</span>
+                    <span class="font-bold">Rp ${subtotal.toLocaleString()}</span>
+                </div>
+                ${discountAmount > 0 ? `
+                <div class="flex justify-between py-2 text-green-600">
+                    <span class="font-medium">💰 Diskon (${discountCode} - ${(discountRate * 100).toFixed(0)}%)</span>
+                    <span class="font-semibold">-Rp ${discountAmount.toLocaleString()}</span>
+                </div>
+                ` : ''}
+            `;
+
+            totalPriceSpan.textContent = `Rp ${total.toLocaleString()}`;
+            resultDiv.classList.remove('hidden');
+
+            // Scroll to result
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Order button
+        orderBtn.addEventListener('click', function() {
+            const serviceId = parseInt(serviceSelect.value);
+            const service = services.find(s => s.id === serviceId);
+            const quantity = parseInt(quantityInput.value) || 1;
+            const isExpress = expressCheckbox.checked;
+            const discountCode = discountInput.value.toUpperCase().trim();
+
+            const basePrice = quantity * service.price;
+            const expressFee = isExpress ? service.expressPrice : 0;
+            const subtotal = basePrice + expressFee;
+            const discountAmount = subtotal * (discounts[discountCode] || 0);
+            const total = subtotal - discountAmount;
+
+            const message = `Halo JokiinAja! Saya ingin order:
+
+📋 *Detail Order:*
+• Layanan: ${service.name}
+• Jumlah: ${quantity} ${service.unit}
+• Opsi Cepat: ${isExpress ? 'Ya' : 'Tidak'}
+• Kode Diskon: ${discountCode || 'Tidak ada'}
+• Harga: Rp ${total.toLocaleString()}
+
+Mohon konfirmasi ya!`;
+
+            const whatsappUrl = `https://wa.me/6282125283598?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // Reset button
+        resetBtn.addEventListener('click', function() {
+            quantityInput.value = 1;
+            expressCheckbox.checked = false;
+            discountInput.value = '';
+            resultDiv.classList.add('hidden');
+            serviceSelect.selectedIndex = 0;
+            quantityLabel.textContent = 'Jumlah Halaman';
+            expressPriceSpan.textContent = '35K';
+        });
+
+        // Initialize
+        serviceSelect.dispatchEvent(new Event('change'));
+
+        console.log('Kalkulator Debug Mode Ready!');
+        console.log('Available services:', services);
+        console.log('Available discounts:', discounts);
+    </script>
+</body>
+</html>

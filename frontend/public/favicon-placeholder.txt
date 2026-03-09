@@ -1,0 +1,4 @@
+<!-- Placeholder for favicon.ico -->
+<!-- In real implementation, replace this with actual favicon.ico file -->
+<!-- You can generate favicon from: https://favicon.io/favicon-generator/ -->
+<!-- Use text "JA" with blue background -->

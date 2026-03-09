@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Define background colors for themes */
+  body {
+    @apply bg-light text-dark transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-dark text-light;
+  }
+  
+  .dim body {
+    @apply bg-dim text-gray-300;
+  }
+}
+
+@layer components {
+  /* Button styles */
+  .btn {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-in-out transform focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-blue-800 hover:scale-105 active:scale-95 focus:ring-primary;
+  }
+  .btn-secondary {
+    @apply bg-secondary text-dark hover:bg-amber-500 hover:scale-105 active:scale-95 focus:ring-secondary;
+  }
+
+  /* Card style */
+  .card {
+    @apply bg-white dark:bg-gray-800/50 dim:bg-dim/50 backdrop-blur-sm rounded-xl shadow-lg p-6 transition-all duration-300 hover:shadow-xl;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar for Webkit browsers */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-200;
+    .dark & {
+      @apply bg-gray-900;
+    }
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-full border-2 border-transparent bg-clip-content;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-blue-700;
+  }
+
+  /* Loading animation */
+  .loading-dots {
+    @apply flex space-x-2;
+  }
+  
+  .loading-dots div {
+    @apply w-3 h-3 bg-primary rounded-full;
+    animation: loadingDots 1.4s infinite ease-in-out both;
+  }
+  
+  .loading-dots div:nth-child(1) {
+    animation-delay: -0.32s;
+  }
+  
+  .loading-dots div:nth-child(2) {
+    animation-delay: -0.16s;
+  }
+  
+  @keyframes loadingDots {
+    0%, 80%, 100% { 
+      transform: scale(0);
+    } 40% { 
+      transform: scale(1.0);
+    }
+  }
+}
